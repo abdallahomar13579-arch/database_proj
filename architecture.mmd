@@ -1,0 +1,13 @@
+flowchart LR
+  K[Kaggle / sklearn dataset] --> E[Python ETL: pandas + SQLAlchemy]
+  E -->|INSERT| P[(patients)]
+  E -->|INSERT| J[(patients_json JSONB)]
+  subgraph PG[PostgreSQL 16 - Docker]
+    P
+    J
+    R[(model_runs)]
+    O[(predictions)]
+  end
+  P -->|SELECT| M[Random Forest + StandardScaler]
+  M -->|INSERT metrics| R
+  M -->|INSERT predictions| O
